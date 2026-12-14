@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Test History | CareerGuide AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .history-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .history-card h2 {
+            color: #2563eb;
+        }
+
+        .history-card p {
+            margin: 10px 0;
+        }
+
+        #historyMessage {
+            text-align: center;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="history-container">
+        <a href="dashboard.html" class="btn">
+    ← Back to Dashboard
+</a>
+        <h1>Aptitude Test History</h1>
+        <p>View your previous aptitude test results.</p>
+
+        <div id="historyMessage">Loading history...</div>
+        <div id="historyList"></div>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+    </div>
+
+    <script src="aptitude-history.js"></script>
+</body>
+</html>

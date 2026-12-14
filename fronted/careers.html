@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance | CareerGuideAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="dashboard.html" class="dashboard-back">← Back to Dashboard</a>
+
+    <h1>Find Your Perfect Career</h1>
+    <p>Tell us about yourself and discover your future!</p>
+
+    <form id="careerForm">
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Education</label>
+        <select id="education" required>
+            <option value="">Select Education</option>
+            <option>10th</option>
+            <option>12th</option>
+            <option>Diploma</option>
+            <option>B.Tech</option>
+            <option>Graduation</option>
+        </select>
+
+        <label>Your Skills</label>
+        <input type="text" id="skills" placeholder="e.g. Coding, Communication">
+
+        <label>Your Interests</label>
+        <input type="text" id="interests" placeholder="e.g. Technology, Design">
+
+        <label>Favourite Subject</label>
+        <input type="text" id="subject" placeholder="Enter favourite subject">
+
+        <button type="submit">Get Career Recommendation</button>
+    </form>
+
+   <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CareerGuide AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .logout {
+            background: #2563eb;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .welcome{
+            background: linear-gradient(135deg, #1e40af, #6366f1);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            line-height: 1.7;
+            color: #e0e7ff;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37,99,235,0.12);
+        }
+
+        .card .emoji {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #1e40af;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CareerGuide AI</div>
+        <button class="logout" id="logoutBtn">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1 id="welcomeName">Welcome, Student!</h1>
+            <p>
+                Your future starts here. Explore career opportunities,
+                discover your skills and build your dream career.
+            </p>
+        </section>
+
+        <h2 class="section-title">Your Dashboard</h2>
+
+        <section class="cards">
+
+<div class="card">
+    <div class="emoji">🧠</div>
+    <h3>Career Aptitude Test</h3>
+    <p>Discover your interests and find suitable career fields through a simple aptitude test.</p>
+    <a href="aptitude.html">Start Aptitude Test</a>
+    <a href="aptitude.html">Start Aptitude Test</a>
+
+<a href="aptitude-history.html" class="btn">
+    View Aptitude Test History
+</a>
+</div>
+
+
+            <div class="card">
+                <div class="emoji">🎯</div>
+                <h3>Career Recommendations</h3>
+                <p>Find careers based on your skills, interests and education.</p>
+                <a href="careers.html">Get Recommendations</a>
+            </div>
+            <div class="card">
+    <div class="emoji">📚</div>
+    <h3>My Recommendations</h3>
+    <p>View your previous career recommendations.</p>
+    <a href="history.html">View History</a>
+</div>
+
+            <div class="card">
+                <div class="emoji">💼</div>
+                <h3>Explore Careers</h3>
+                <p>Explore different career paths and their opportunities.</p>
+                <a href="index.html#careers">Explore Now</a>
+            </div>
+
+            <div class="card">
+                <div class="emoji">👤</div>
+                <h3>My Profile</h3>
+                <p>View your account information.</p>
+                <a href="profile.html">View Profile</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 CareerGuide AI | All Rights Reserved
+    </footer>
+
+    <script>
+        if (!localStorage.getItem("loggedInUser")) {
+            window.location.href = "login.html";
+        }
+
+        const username = localStorage.getItem("loggedInUser");
+
+        if (username) {
+            document.getElementById("welcomeName").textContent =
+                "Welcome, " + username + "!";
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", function() {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

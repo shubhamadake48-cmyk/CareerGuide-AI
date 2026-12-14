@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CareerGuide AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 90%;
+            margin: 50px auto;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .detail {
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .detail p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail h3 {
+            color: #1e3a8a;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CareerGuide AI</div>
+        <a href="dashboard.html" class="back">← Dashboard</a>
+    </header>
+
+    <main class="container">
+        <div class="profile-card">
+            <div class="profile-icon">👤</div>
+            <h1>My Profile</h1>
+            <button id="editBtn" style="
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:20px;
+">
+    Edit Profile
+</button>
+
+<div id="editForm" style="display:none;">
+    <input
+        type="text"
+        id="newName"
+        placeholder="Enter new name"
+        style="padding:12px; width:100%; margin-bottom:12px;"
+    >
+
+    <button id="saveBtn" style="
+        background:#16a34a;
+        color:white;
+        padding:12px 20px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+    ">
+        Save Changes
+    </button>
+
+    <p id="updateMessage"></p>
+</div>
+
+            <div class="detail">
+                <p>STUDENT NAME</p>
+                <h3 id="studentName">Student</h3>
+            </div>
+
+            <div class="detail">
+                <p>EMAIL ADDRESS</p>
+                <h3 id="studentEmail">Not available</h3>
+            </div>
+
+            <div class="detail">
+                <p>ACCOUNT STATUS</p>
+                <h3>Registered Student</h3>
+            </div>
+        </div>
+    </main>
+
+   
+<script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("studentName").textContent =
+        localStorage.getItem("loggedInUser") || "Student";
+
+    document.getElementById("studentEmail").textContent =
+        localStorage.getItem("loggedInEmail") || "Not available";
+
+    document.getElementById("editBtn").addEventListener("click", function() {
+        document.getElementById("editForm").style.display = "block";
+
+        document.getElementById("newName").value =
+            localStorage.getItem("loggedInUser") || "";
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", async function() {
+        const newName = document.getElementById("newName").value.trim();
+        const email = localStorage.getItem("loggedInEmail");
+        const updateMessage = document.getElementById("updateMessage");
+
+        if (!newName) {
+            updateMessage.textContent = "Please enter your name!";
+            updateMessage.style.color = "red";
+            return;
+        }
+
+        try {
+            const response = await fetch("http://localhost:5000/api/update-profile", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: newName,
+                    email: email
+                })
+            });
+
+            const data = await response.json();
+            updateMessage.textContent = data.message;
+
+            if (response.ok) {
+                localStorage.setItem("loggedInUser", data.name);
+                document.getElementById("studentName").textContent = data.name;
+                updateMessage.style.color = "green";
+            } else {
+                updateMessage.style.color = "red";
+            }
+
+        } catch (error) {
+            updateMessage.textContent = "Server connection failed!";
+            updateMessage.style.color = "red";
+        }
+    });
+</script>
+</body>
+</html>
