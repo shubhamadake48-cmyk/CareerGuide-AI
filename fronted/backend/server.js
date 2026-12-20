@@ -3,13 +3,14 @@ const express = require("express");
 const User = require("./user");
 const cors = require("cors");
 const mongoose = require("mongoose");
+require("dotenv").config();
 const Student = require("./student");
 const bcrypt = require("bcryptjs");
 
 const app = express();
 const PORT = 5000;
 
-mongoose.connect("mongodb://127.0.0.1:27017/CareerGuideAI")
+mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Connected Successfully!");
     })
